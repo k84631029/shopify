@@ -870,7 +870,7 @@
   direction: ltr;
   font-family: var(--font-heading--family);
   font-weight: 800;
-  font-size: min(calc(150cqi / var(--len, 3)), 12rem);
+  font-size: min(calc(128cqi / var(--len, 3)), 12rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -1022,9 +1022,8 @@
 }
 
 .tr-ring__track {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
   gap: 12px;
   width: var(--tr-wrap);
   margin: 0 auto;
@@ -1048,8 +1047,8 @@
   display: grid;
   place-content: center;
   gap: 6px;
-  width: 212px;
-  height: 128px;
+  min-height: 112px;
+  padding: 16px;
   border-radius: 14px;
   text-align: center;
   text-decoration: none;
