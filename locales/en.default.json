@@ -8,6 +8,7 @@
  * ------------------------------------------------------------
  */
 {
+  "app": {"home":"Home","games":"Games","search":"Search","cart":"Cart","account":"Account","nav":"Quick navigation","slide":"Go to slide {{ number }}","from":"From {{ price }}","soon":"Coming soon"},
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

@@ -1,0 +1,34 @@
+{% doc %}
+  Outline icon set for the TR Store app UI (24px grid, 1.8 stroke, currentColor).
+  Decorative by default: hidden from assistive technology.
+
+  @param {string} name - home, apps, search, bag, user, bolt, shield, headset, coin, gem, card, gamepad, gift, star, flame, chevron, trophy, crown, ticket
+  @param {string} [class] - Extra class names
+
+  @example
+  {% render 'app-icon', name: 'gamepad' %}
+{% enddoc %}
+<svg class="app-ic {{ class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'home' -%}<path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/>
+    {%- when 'apps' -%}<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>
+    {%- when 'search' -%}<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>
+    {%- when 'bag' -%}<path d="M6.33 8h11.34a2 2 0 0 1 1.98 2.3l-1.26 8.16A3 3 0 0 1 15.43 21H8.57a3 3 0 0 1-2.96-2.54L4.35 10.3A2 2 0 0 1 6.33 8z"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/>
+    {%- when 'user' -%}<circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+    {%- when 'bolt' -%}<path d="M13 3v7h6l-8 11v-7H5l8-11"/>
+    {%- when 'shield' -%}<path d="M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21 12 12 0 0 1 3.5 6 12 12 0 0 0 12 3"/><path d="M9 12l2 2 4-4"/>
+    {%- when 'headset' -%}<path d="M4 14v-3a8 8 0 1 1 16 0v3"/><path d="M18 19c0 1.66-2.69 3-6 3"/><path d="M4 14a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 14a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"/>
+    {%- when 'coin' -%}<circle cx="12" cy="12" r="9"/><path d="M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/>
+    {%- when 'gem' -%}<path d="M6 5h12l3 5-8.5 9.5a.7.7 0 0 1-1 0L3 10l3-5"/><path d="M10 12L8 9.8l.6-1"/>
+    {%- when 'card' -%}<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h.01M11 15h2"/>
+    {%- when 'gamepad' -%}<path d="M2 10a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 12h4M8 10v4M15 11v.01M18 13v.01"/>
+    {%- when 'gift' -%}<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+    {%- when 'star' -%}<path d="M12 17.75l-6.17 3.25 1.18-6.88-5-4.87 6.9-1L12 2l3.09 6.25 6.9 1-5 4.87 1.18 6.88z"/>
+    {%- when 'flame' -%}<path d="M12 10.94c2.33-3.31.17-7.82-1-8.94 0 3.4-2.24 5.3-3.67 6.71C5.9 10.11 5 12.32 5 14.29 5 17.99 8.13 21 12 21s7-3 7-6.71c0-1.71-1.23-4.4-2.33-5.59-2.08 3.35-3.26 3.35-4.67 2.24"/>
+    {%- when 'chevron' -%}<path d="M9 6l6 6-6 6"/>
+    {%- when 'trophy' -%}<path d="M8 21h8M12 17v4M7 4h10M17 4v8a5 5 0 0 1-10 0V4"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/>
+    {%- when 'crown' -%}<path d="M12 6l4 6 5-4-2 10H5L3 8l5 4z"/>
+    {%- when 'ticket' -%}<path d="M15 5v2M15 11v2M15 17v2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"/>
+    {%- else -%}<circle cx="12" cy="12" r="9"/>
+  {%- endcase -%}
+</svg>

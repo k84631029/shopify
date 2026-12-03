@@ -190,10 +190,17 @@
         "padding-block-start": 20,
         "padding-block-end": 48
       }
+    },
+    "app_tabbar": {
+      "type": "app-tabbar",
+      "settings": {
+        "games_link": "shopify://collections/all"
+      }
     }
   },
   "order": [
     "footer_m9NzUG",
-    "footer_utilities_jLGE8U"
+    "footer_utilities_jLGE8U",
+    "app_tabbar"
   ]
 }

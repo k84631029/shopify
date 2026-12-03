@@ -1,0 +1,17 @@
+{% doc %}
+  Loads the TR Store app UI layer: palette-backed custom properties, the shared
+  stylesheet (assets/app-ui.css) and the small carousel script (assets/app-ui.js).
+  Render once in the layout <head>.
+
+  @example
+  {% render 'app-ui' %}
+{% enddoc %}
+{% style %}
+  :root {
+    --app-primary: {{ settings.color_palette.color1 | default: '#5B3DF5' }};
+    --app-primary-rgb: {{ settings.color_palette.color1.rgb | default: '91 61 245' }};
+    --app-line: {{ settings.color_palette.color2 | default: '#E7E8F0' }};
+  }
+{% endstyle %}
+{{ 'app-ui.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'app-ui.js' | asset_url }}" defer></script>

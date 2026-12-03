@@ -6,469 +6,66 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
-    "tr_hero": {
-      "type": "tr-cinematic-hero",
+    "app_hero": {
+      "type": "app-hero",
       "settings": {
-        "headline": "TR STORE",
-        "heading_level": "h1",
-        "tagline": "شدات ببجي، عملات فورت نايت، وشحن كل ألعابك",
-        "body": "اختر لعبتك، ادفع بأمان، واستلم كودك وابدأ اللعب.",
-        "content_position": "center",
-        "height": "full",
-        "overlay_opacity": 50,
-        "show_objects": true,
-        "coin_label": "UC",
-        "token_label": "V-BUCKS",
-        "card_label": "GAME CARD",
-        "show_bars": true,
-        "show_light": true,
-        "light_color_1": "#F2A900",
-        "light_color_2": "#6A4BFF",
-        "show_grain": true,
-        "show_scroll_cue": true
+        "greeting": "أهلاً بك في TR Store 👋",
+        "title": "اشحن ألعابك في ثواني",
+        "show_search": true,
+        "search_placeholder": "ابحث عن لعبة أو باقة"
       },
       "blocks": {
-        "hero_btn_primary": {
-          "type": "button",
-          "settings": {
-            "label": "اشحن شدات ببجي",
-            "link": "shopify://collections/pubg-uc",
-            "style_class": "button"
-          }
-        },
-        "hero_btn_secondary": {
-          "type": "button",
-          "settings": {
-            "label": "عملات فورت نايت",
-            "link": "shopify://collections/fortnite-vbucks",
-            "style_class": "button-secondary"
-          }
-        }
+        "chip_pubg": { "type": "chip", "settings": { "label": "شدات ببجي", "icon": "coin", "color": "#D97706", "link": "shopify://collections/pubg-uc" } },
+        "chip_fortnite": { "type": "chip", "settings": { "label": "فورت نايت", "icon": "gem", "color": "#7C3AED", "link": "shopify://collections/fortnite-vbucks" } },
+        "chip_games": { "type": "chip", "settings": { "label": "ألعاب متنوعة", "icon": "gamepad", "color": "#0891B2", "link": "shopify://collections/games" } },
+        "chip_cards": { "type": "chip", "settings": { "label": "بطاقات", "icon": "card", "color": "#DB2777", "link": "shopify://collections/all" } },
+        "promo_pubg": { "type": "promo", "settings": { "badge": "الأكثر طلباً", "title": "شدات ببجي", "subtitle": "باقات UC لكل المستويات", "cta": "اشحن الآن", "link": "shopify://collections/pubg-uc", "icon": "coin", "color_1": "#F59E0B", "color_2": "#92400E" } },
+        "promo_fortnite": { "type": "promo", "settings": { "badge": "جديد", "title": "عملات فورت نايت", "subtitle": "V-Bucks للسكنات والباتل باس", "cta": "اشحن الآن", "link": "shopify://collections/fortnite-vbucks", "icon": "gem", "color_1": "#8B5CF6", "color_2": "#3B0F99" } },
+        "promo_games": { "type": "promo", "settings": { "badge": "", "title": "كل ألعابك هنا", "subtitle": "فري فاير، كول أوف ديوتي، روبلوكس وغيرها", "cta": "تصفح الألعاب", "link": "shopify://collections/games", "icon": "gamepad", "color_1": "#06B6D4", "color_2": "#0E4F66" } }
       },
-      "block_order": [
-        "hero_btn_primary",
-        "hero_btn_secondary"
-      ]
+      "block_order": ["chip_pubg", "chip_fortnite", "chip_games", "chip_cards", "promo_pubg", "promo_fortnite", "promo_games"]
     },
-    "tr_split": {
-      "type": "tr-category-split",
-      "settings": {
-        "heading": "اختر ساحتك",
-        "subheading": "كل اللي تحتاجه للعبتك القادمة في مكان واحد."
-      },
+    "app_games": {
+      "type": "app-games",
+      "settings": { "heading": "الألعاب", "more_label": "عرض الكل", "more_link": "shopify://collections/all" },
       "blocks": {
-        "panel_pubg": {
-          "type": "_tr-category-panel",
-          "settings": {
-            "collection": "pubg-uc",
-            "title": "شدات ببجي",
-            "caption": "باقات UC لكل المستويات، من الشحنة الصغيرة إلى الكبيرة.",
-            "cta_label": "اشحن الآن",
-            "backdrop_word": "UC",
-            "object": "coin",
-            "object_label": "UC",
-            "glow_color": "#F2A900"
-          }
-        },
-        "panel_fortnite": {
-          "type": "_tr-category-panel",
-          "settings": {
-            "collection": "fortnite-vbucks",
-            "title": "عملات فورت نايت",
-            "caption": "V-Bucks لسكنات الموسم والباتل باس.",
-            "cta_label": "اشحن الآن",
-            "backdrop_word": "V-BUCKS",
-            "object": "token",
-            "object_label": "V-BUCKS",
-            "glow_color": "#6A4BFF"
-          }
-        },
-        "panel_games": {
-          "type": "_tr-category-panel",
-          "settings": {
-            "collection": "games",
-            "title": "ألعاب متنوعة",
-            "caption": "فري فاير، كول أوف ديوتي، روبلوكس وغيرها.",
-            "cta_label": "تصفح الألعاب",
-            "backdrop_word": "GAMES",
-            "object": "stack",
-            "object_label": "PLAY",
-            "glow_color": "#1C6E8C"
-          }
-        }
+        "g1": { "type": "game", "settings": { "name": "PUBG Mobile", "icon": "coin", "color_1": "#F6B11B", "color_2": "#B45309", "badge": "HOT", "collection": "pubg-uc" } },
+        "g2": { "type": "game", "settings": { "name": "Fortnite", "icon": "gem", "color_1": "#8B5CF6", "color_2": "#4C1D95", "collection": "fortnite-vbucks" } },
+        "g3": { "type": "game", "settings": { "name": "Free Fire", "icon": "flame", "color_1": "#FB7185", "color_2": "#9F1239", "collection": "games" } },
+        "g4": { "type": "game", "settings": { "name": "Call of Duty", "icon": "trophy", "color_1": "#4ADE80", "color_2": "#166534", "collection": "games" } },
+        "g5": { "type": "game", "settings": { "name": "Roblox", "icon": "apps", "color_1": "#38BDF8", "color_2": "#075985", "collection": "games" } },
+        "g6": { "type": "game", "settings": { "name": "EA FC", "icon": "star", "color_1": "#34D399", "color_2": "#065F46", "collection": "games" } },
+        "g7": { "type": "game", "settings": { "name": "Valorant", "icon": "bolt", "color_1": "#F87171", "color_2": "#7F1D1D", "collection": "games" } },
+        "g8": { "type": "game", "settings": { "name": "Minecraft", "icon": "gift", "color_1": "#A3E635", "color_2": "#3F6212", "collection": "games" } }
       },
-      "block_order": [
-        "panel_pubg",
-        "panel_fortnite",
-        "panel_games"
-      ]
+      "block_order": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8"]
     },
-    "tr_ring": {
-      "type": "tr-game-ring",
-      "settings": {
-        "heading": "كل ألعابك في مكان واحد",
-        "subheading": "مرّر للأسفل ولف الحلقة، واختر لعبتك."
-      },
-      "blocks": {
-        "game_1": {
-          "type": "game",
-          "settings": {
-            "name": "PUBG Mobile",
-            "tag": "شدات UC",
-            "collection": "pubg-uc"
-          }
-        },
-        "game_2": {
-          "type": "game",
-          "settings": {
-            "name": "Fortnite",
-            "tag": "V-Bucks",
-            "collection": "fortnite-vbucks"
-          }
-        },
-        "game_3": {
-          "type": "game",
-          "settings": {
-            "name": "Free Fire",
-            "tag": "جواهر",
-            "collection": "games"
-          }
-        },
-        "game_4": {
-          "type": "game",
-          "settings": {
-            "name": "Call of Duty",
-            "tag": "نقاط CP",
-            "collection": "games"
-          }
-        },
-        "game_5": {
-          "type": "game",
-          "settings": {
-            "name": "Roblox",
-            "tag": "Robux",
-            "collection": "games"
-          }
-        },
-        "game_6": {
-          "type": "game",
-          "settings": {
-            "name": "EA FC",
-            "tag": "FC Points",
-            "collection": "games"
-          }
-        },
-        "game_7": {
-          "type": "game",
-          "settings": {
-            "name": "Valorant",
-            "tag": "VP",
-            "collection": "games"
-          }
-        },
-        "game_8": {
-          "type": "game",
-          "settings": {
-            "name": "Minecraft",
-            "tag": "Minecoins",
-            "collection": "games"
-          }
-        },
-        "game_9": {
-          "type": "game",
-          "settings": {
-            "name": "Apex Legends",
-            "tag": "Coins",
-            "collection": "games"
-          }
-        },
-        "game_10": {
-          "type": "game",
-          "settings": {
-            "name": "Genshin Impact",
-            "tag": "Genesis Crystals",
-            "collection": "games"
-          }
-        }
-      },
-      "block_order": [
-        "game_1",
-        "game_2",
-        "game_3",
-        "game_4",
-        "game_5",
-        "game_6",
-        "game_7",
-        "game_8",
-        "game_9",
-        "game_10"
-      ]
+    "deals_pubg": {
+      "type": "app-deals",
+      "settings": { "heading": "شدات ببجي", "icon": "coin", "collection": "pubg-uc", "limit": 8, "more_label": "عرض الكل", "color_1": "#F6B11B", "color_2": "#B45309", "placeholder_names": "60 UC, 325 UC, 660 UC, 1800 UC, 3850 UC, 8100 UC" }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h2>الأكثر طلباً</h2>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-heading--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "عرض الكل",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 10,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-subheading--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.product_list",
-      "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 16,
-        "rows_gap": 32,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 72,
-        "padding-block-end": 24
-      }
+    "deals_fortnite": {
+      "type": "app-deals",
+      "settings": { "heading": "عملات فورت نايت", "icon": "gem", "collection": "fortnite-vbucks", "limit": 8, "more_label": "عرض الكل", "color_1": "#8B5CF6", "color_2": "#4C1D95", "placeholder_names": "1000 V-Bucks, 2800 V-Bucks, 5000 V-Bucks, 13500 V-Bucks" }
     },
-    "tr_steps": {
-      "type": "tr-steps",
-      "settings": {
-        "heading": "اشحن بثلاث خطوات",
-        "subheading": ""
-      },
-      "blocks": {
-        "step_1": {
-          "type": "_tr-step",
-          "settings": {
-            "title": "اختر الباقة",
-            "text": "حدد اللعبة والكمية اللي تناسبك."
-          }
-        },
-        "step_2": {
-          "type": "_tr-step",
-          "settings": {
-            "title": "ادفع بأمان",
-            "text": "أكمل الطلب بطريقة الدفع اللي تفضلها."
-          }
-        },
-        "step_3": {
-          "type": "_tr-step",
-          "settings": {
-            "title": "استلم الكود",
-            "text": "يوصلك الكود بعد تأكيد الطلب، وتشحن مباشرة."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ]
+    "deals_games": {
+      "type": "app-deals",
+      "settings": { "heading": "ألعاب متنوعة", "icon": "gamepad", "collection": "games", "limit": 8, "more_label": "عرض الكل", "color_1": "#38BDF8", "color_2": "#075985", "placeholder_names": "جواهر فري فاير, نقاط CP, روبكس, FC Points" }
     },
-    "tr_finale": {
-      "type": "tr-cinematic-hero",
-      "settings": {
-        "headline": "جاهز للجولة؟",
-        "heading_level": "h2",
-        "tagline": "",
-        "body": "شحنتك القادمة على بعد ضغطة.",
-        "content_position": "center",
-        "height": "large",
-        "overlay_opacity": 50,
-        "show_objects": false,
-        "coin_label": "UC",
-        "token_label": "V-BUCKS",
-        "card_label": "GAME CARD",
-        "show_bars": false,
-        "show_light": true,
-        "light_color_1": "#1C6E8C",
-        "light_color_2": "#F2A900",
-        "show_grain": true,
-        "show_scroll_cue": false
-      },
+    "app_trust": {
+      "type": "app-trust",
+      "settings": { "heading": "ليش TR Store؟" },
       "blocks": {
-        "finale_btn": {
-          "type": "button",
-          "settings": {
-            "label": "ابدأ الشحن",
-            "link": "shopify://collections/all",
-            "style_class": "button"
-          }
-        }
+        "t1": { "type": "item", "settings": { "icon": "bolt", "title": "شحن سريع", "text": "اطلب واستلم كودك بدون انتظار.", "color": "#D97706" } },
+        "t2": { "type": "item", "settings": { "icon": "shield", "title": "دفع آمن", "text": "طرق دفع موثوقة ومحمية.", "color": "#059669" } },
+        "t3": { "type": "item", "settings": { "icon": "headset", "title": "دعم فني", "text": "فريقنا يساعدك في أي مشكلة.", "color": "#5B3DF5" } },
+        "t4": { "type": "item", "settings": { "icon": "crown", "title": "أسعار منافسة", "text": "باقات لكل الميزانيات.", "color": "#DB2777" } }
       },
-      "block_order": [
-        "finale_btn"
-      ]
+      "block_order": ["t1", "t2", "t3", "t4"]
     }
   },
-  "order": [
-    "tr_hero",
-    "tr_split",
-    "tr_ring",
-    "product_list_fa6P9H",
-    "tr_steps",
-    "tr_finale"
-  ]
+  "order": ["app_hero", "app_games", "deals_pubg", "deals_fortnite", "deals_games", "app_trust"]
 }

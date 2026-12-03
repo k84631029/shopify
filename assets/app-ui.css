@@ -1,0 +1,881 @@
+/*
+ * TR Store app UI: mobile-first game store layer.
+ * Loaded by snippets/app-ui.liquid. All motion is gated behind
+ * prefers-reduced-motion: no-preference; scroll-linked motion also behind
+ * animation-timeline support, so content always shows without it.
+ */
+
+:root {
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --app-pad: 16px;
+  --app-wrap: min(100% - 2 * var(--app-pad), 1200px);
+  --app-card: #ffffff;
+  --app-muted: rgb(var(--color-foreground-rgb) / 0.62);
+  --app-shadow: 0 1px 0 rgb(18 19 26 / 0.03), 0 10px 28px -16px rgb(18 19 26 / 0.22);
+}
+
+@media (min-width: 750px) {
+  :root {
+    --app-pad: 32px;
+  }
+}
+
+.app-ic {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+[dir='rtl'] .app-ic--flip {
+  scale: -1 1;
+}
+
+.app-sec {
+  padding-block: 18px;
+}
+
+.app-wrap {
+  width: var(--app-wrap);
+  margin-inline: auto;
+}
+
+.app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 14px;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-heading--family);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.app-title .app-ic {
+  font-size: 1.35rem;
+  color: var(--app-primary);
+}
+
+.app-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--app-primary);
+  text-decoration: none;
+}
+
+@media (min-width: 750px) {
+  .app-sec {
+    padding-block: 28px;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
+}
+
+.app-scroll {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------- Hero: greeting, search, chips, promos ---------------- */
+
+.app-hero {
+  padding-block: 14px 6px;
+}
+
+.app-hero__greet {
+  margin: 0 0 2px;
+  color: var(--app-muted);
+  font-size: 0.95rem;
+}
+
+.app-hero__title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading--family);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 6.4vw, 2.6rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.app-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+  box-shadow: var(--app-shadow);
+  color: var(--app-muted);
+}
+
+.app-search .app-ic {
+  font-size: 20px;
+}
+
+.app-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-foreground);
+  outline: none;
+}
+
+.app-search:focus-within {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 4px rgb(var(--app-primary-rgb) / 0.18);
+}
+
+.app-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-block: 14px 4px;
+  margin-inline: calc(-1 * var(--app-pad));
+  padding-inline: var(--app-pad);
+}
+
+.app-chip {
+  --chip-c: var(--app-primary);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 8px 16px;
+  border-radius: 999px;
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.app-chip__ic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chip-c) 14%, transparent);
+  color: var(--chip-c);
+  font-size: 18px;
+}
+
+.app-promos-wrap {
+  margin-block-start: 14px;
+}
+
+.app-promos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 460px);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--app-pad));
+  padding: 4px var(--app-pad) 8px;
+  scroll-padding-inline: var(--app-pad);
+}
+
+@media (min-width: 990px) {
+  .app-promos {
+    grid-auto-columns: calc((100% - 2 * var(--app-pad) - 24px) / 3);
+  }
+}
+
+.app-promo {
+  --p1: #7c5cff;
+  --p2: #3b1fb8;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 460 / 400;
+  padding: 20px;
+  border-radius: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  background: linear-gradient(165deg, var(--p1), var(--p2) 72%);
+  scroll-snap-align: start;
+}
+
+.app-promo::before {
+  content: '';
+  position: absolute;
+  inset: auto -20% -45% auto;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  z-index: -1;
+}
+
+.app-promo__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-promo--img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.1) 60%, transparent);
+}
+
+.app-promo__badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.2);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.app-promo__art {
+  position: absolute;
+  inset-block-start: 16%;
+  inset-inline-end: 8%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  rotate: -8deg;
+}
+
+.app-promo__body {
+  margin-block-start: auto;
+  display: grid;
+  gap: 6px;
+  max-width: 70%;
+}
+
+.app-promo__title {
+  margin: 0;
+  font-family: var(--font-heading--family);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 6vw, 2rem);
+  line-height: 1.15;
+}
+
+.app-promo__sub {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.app-promo__cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-block-start: 8px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--p2);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.app-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.app-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.app-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(var(--color-foreground-rgb) / 0.22);
+}
+
+.app-dot[aria-current='true']::before {
+  width: 22px;
+  background: var(--app-primary);
+}
+
+/* ---------------- Game icons grid ---------------- */
+
+.app-games {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .app-games {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .app-games {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.app-game {
+  --g1: #7c5cff;
+  --g2: #3b1fb8;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-foreground);
+}
+
+.app-game__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 80px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 24%;
+  background: linear-gradient(150deg, var(--g1), var(--g2));
+  color: #ffffff;
+  font-size: 32px;
+  box-shadow: 0 12px 22px -14px var(--g2), inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.app-game__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-game__badge {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #b42318;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.app-game__name {
+  max-width: 100%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------- Deals rows ---------------- */
+
+.app-deals {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(44%, 220px);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 calc(-1 * var(--app-pad));
+  padding: 4px var(--app-pad) 14px;
+  scroll-padding-inline: var(--app-pad);
+  list-style: none;
+  perspective: 900px;
+}
+
+@media (min-width: 990px) {
+  .app-deals {
+    grid-auto-columns: calc((100% - 2 * var(--app-pad) - 48px) / 5);
+  }
+}
+
+.app-deal {
+  --g1: #7c5cff;
+  --g2: #3b1fb8;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 100%;
+  padding: 8px 8px 12px;
+  border-radius: 20px;
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+  box-shadow: var(--app-shadow);
+  color: var(--color-foreground);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.app-deal__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(150deg, var(--g1), var(--g2));
+  color: #ffffff;
+  font-size: 44px;
+}
+
+.app-deal__media img,
+.app-deal__media svg.placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-deal__off {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.app-deal__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-inline: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  min-height: 2.7em;
+}
+
+.app-deal__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+}
+
+.app-deal__prices {
+  display: grid;
+}
+
+.app-deal__price {
+  font-weight: 800;
+  color: var(--app-primary);
+}
+
+.app-deal__compare {
+  font-size: 0.75rem;
+  color: var(--app-muted);
+  text-decoration: line-through;
+}
+
+.app-deal__go {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--app-primary);
+  color: #ffffff;
+  font-size: 18px;
+}
+
+/* ---------------- Trust ---------------- */
+
+.app-trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 750px) {
+  .app-trust {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.app-trust__item {
+  --t: var(--app-primary);
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+}
+
+.app-trust__ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--t) 14%, transparent);
+  color: var(--t);
+  font-size: 24px;
+}
+
+.app-trust__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.app-trust__text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--app-muted);
+}
+
+/* ---------------- Bottom tab bar (mobile) ---------------- */
+
+.app-tabbar {
+  position: fixed;
+  inset-inline: 12px;
+  inset-block-end: calc(10px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 66px;
+  padding: 6px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.94);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border: 1px solid var(--app-line);
+  box-shadow: 0 16px 36px -14px rgb(18 19 26 / 0.35);
+}
+
+@media (min-width: 750px) {
+  .app-tabbar {
+    display: none;
+  }
+}
+
+@media (max-width: 749px) {
+  body:has(.app-tabbar) {
+    padding-block-end: 92px;
+  }
+}
+
+.app-tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  border-radius: 16px;
+  color: var(--app-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-tab .app-ic {
+  font-size: 23px;
+}
+
+.app-tab[aria-current='page'] {
+  color: var(--app-primary);
+  background: rgb(var(--app-primary-rgb) / 0.1);
+}
+
+.app-tab__count {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+/* ---------------- Motion ---------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .button-secondary,
+  .app-chip,
+  .app-promo,
+  .app-deal,
+  .app-tab,
+  .app-dot::before,
+  .app-game__icon,
+  .app-deal__go {
+    transition:
+      scale 0.14s var(--ease-ui),
+      translate 0.3s var(--ease-ui),
+      background-color 0.2s var(--ease-ui),
+      color 0.2s var(--ease-ui),
+      width 0.3s var(--ease-ui),
+      box-shadow 0.25s var(--ease-ui);
+  }
+
+  .button:active,
+  .button-secondary:active,
+  .app-chip:active,
+  .app-deal__go:active {
+    scale: 0.95;
+  }
+
+  .app-tab:active,
+  .app-dot:active::before {
+    scale: 0.9;
+  }
+
+  .app-promo:active,
+  .app-deal:active {
+    scale: 0.97;
+  }
+
+  .app-game:active .app-game__icon {
+    scale: 0.88;
+    rotate: -6deg;
+  }
+
+  @media (hover: hover) {
+    .app-game:hover .app-game__icon {
+      translate: 0 -4px;
+    }
+
+    .app-deal:hover {
+      translate: 0 -4px;
+      box-shadow: 0 18px 34px -18px rgb(var(--app-primary-rgb) / 0.55);
+    }
+
+    .app-deal:hover .app-deal__go {
+      scale: 1.08;
+    }
+  }
+
+  /* Load-in: hero pieces rise, game icons pop in one after another */
+  .app-hero__greet,
+  .app-hero__title,
+  .app-search,
+  .app-chips,
+  .app-promos-wrap {
+    animation: app-rise 0.6s var(--ease-ui) both;
+  }
+
+  .app-hero__title {
+    animation-delay: 60ms;
+  }
+
+  .app-search {
+    animation-delay: 120ms;
+  }
+
+  .app-chips {
+    animation-delay: 180ms;
+  }
+
+  .app-promos-wrap {
+    animation-delay: 240ms;
+  }
+
+  .app-games > li {
+    animation: app-pop 0.55s var(--ease-ui) both;
+    animation-delay: calc(200ms + var(--i, 0) * 45ms);
+  }
+
+  .app-promo__art {
+    animation: app-float 3.6s ease-in-out infinite alternate;
+  }
+
+  .app-game__badge {
+    animation: app-pulse 1.8s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Promo cards ease up to full size as they snap to the middle */
+    .app-promo {
+      animation: app-snap linear both;
+      animation-timeline: view(inline);
+    }
+
+    /* Deal cards flip in, column by column, as their row scrolls into view */
+    .app-deals-sec {
+      view-timeline: --app-deals block;
+    }
+
+    .app-deals > li {
+      animation: app-flip linear both;
+      animation-timeline: --app-deals;
+      animation-range: entry 10% entry 90%;
+      transform-origin: 50% 100%;
+    }
+
+    .app-deals > li:nth-child(2) {
+      animation-range: entry 20% cover 45%;
+    }
+
+    .app-deals > li:nth-child(3) {
+      animation-range: entry 30% cover 50%;
+    }
+
+    .app-deals > li:nth-child(n + 4) {
+      animation-range: entry 40% cover 55%;
+    }
+
+    .app-trust__item {
+      animation: app-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    .product-grid > * {
+      animation: app-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes app-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes app-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 12px;
+  }
+  70% {
+    scale: 1.06;
+  }
+}
+
+@keyframes app-float {
+  from {
+    translate: 0 4px;
+    rotate: -10deg;
+  }
+  to {
+    translate: 0 -8px;
+    rotate: -4deg;
+  }
+}
+
+@keyframes app-pulse {
+  50% {
+    scale: 1.12;
+  }
+}
+
+@keyframes app-snap {
+  0%,
+  100% {
+    scale: 0.92;
+    opacity: 0.75;
+  }
+  50% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes app-flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-70deg);
+  }
+}
+
+/* List resets and bidi fixes */
+.app-chips,
+.app-promos {
+  margin-block: 0;
+  list-style: none;
+}
+
+.app-chips > li,
+.app-promos > li {
+  margin: 0;
+}
+
+.app-promos > li {
+  display: grid;
+}
+
+.app-chip {
+  white-space: nowrap;
+}
+
+.app-deal__title,
+.app-game__name,
+.app-promo__title,
+.app-promo__sub {
+  unicode-bidi: plaintext;
+}
