@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "product-information",
@@ -298,12 +299,36 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "player_id": {
+              "type": "product-custom-property",
+              "settings": {
+                "property_heading": "Player ID",
+                "property_description": "تجده في ملفك الشخصي داخل اللعبة، أسفل اسم اللاعب.",
+                "property_key": "Player ID",
+                "input_type": "text",
+                "max_length": 25,
+                "required": true,
+                "placeholder": "مثال: 5123456789",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "uc_amount": {
+              "type": "lux-uc-amount",
+              "settings": {
+                "unit": "UC"
+              }
             }
           },
           "block_order": [
+            "uc_amount",
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "player_id",
             "buy_buttons_eYQEYi",
             "text_aEtTtq"
           ]
@@ -327,124 +352,19 @@
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
       "blocks": {
-        "text_cbcgyb": {
+        "header": {
           "type": "text",
-          "name": "t:names.header",
           "settings": {
-            "text": "<h3>You may also like </h3>",
-            "width": "fit-content",
+            "text": "<h3>قد يعجبك أيضاً</h3>",
+            "type_preset": "h3",
+            "width": "100%",
             "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 8,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 8,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_DNizbJ": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_M7MJkb": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_gLWgA6": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_DNizbJ",
-            "product_title_M7MJkb",
-            "price_gLWgA6"
-          ]
+            "alignment": "left"
+          }
         }
       },
       "block_order": [
-        "text_cbcgyb"
+        "header"
       ],
       "name": "t:names.product_recommendations",
       "settings": {
@@ -465,10 +385,47 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "steps": {
+      "type": "lux-steps",
+      "settings": {
+        "heading": "كيف يتم تنفيذ طلبك",
+        "text": "بعد الدفع نبدأ الشحن مباشرة على رقم اللاعب الذي أدخلته.",
+        "anchor": "how"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "أدخل Player ID",
+            "text": "تأكد من الرقم قبل الطلب، فالشحن يتم عليه مباشرة."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "أكمل الدفع",
+            "text": "ادفع بالطريقة المناسبة لك عبر صفحة دفع آمنة."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "استلم الشدات",
+            "text": "تصل الشدات إلى حسابك خلال دقائق، ويصلك تأكيد الطلب."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
     }
   },
   "order": [
     "main",
+    "steps",
     "product_recommendations_qggXJq"
   ]
 }

@@ -1,0 +1,59 @@
+{% doc %}
+  Uniform UC package card: coin art (or the product image), the UC amount, the
+  name, the price with any saving, and one buy button. Without a product it
+  draws a "coming soon" card for the given amount.
+
+  @param {product} [product] - the package
+  @param {string} [amount] - UC amount for a coming-soon card
+  @param {string} button_label - buy button text
+  @param {string} soon_label - text for packages not on sale yet
+  @param {string} save_label - saving badge prefix, e.g. "وفّر"
+{% enddoc %}
+{%- liquid
+  if product
+    capture uc
+      render 'lux-uc', title: product.title
+    endcapture
+  else
+    assign uc = amount
+  endif
+  assign uc = uc | strip
+  assign on_sale = false
+  if product and product.compare_at_price > product.price
+    assign on_sale = true
+    assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+  endif
+-%}
+{%- if product -%}
+  <a class="lux-card" href="{{ product.url }}">
+{%- else -%}
+  <div class="lux-card lux-card--soon">
+{%- endif -%}
+  <span class="lux-card__media">
+    {%- if product.featured_image -%}
+      {{- product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 280px, (min-width: 750px) 30vw, 46vw', class: 'lux-card__img', alt: product.featured_image.alt | default: product.title -}}
+    {%- else -%}
+      {%- render 'lux-coins', amount: uc -%}
+    {%- endif -%}
+    {%- if on_sale -%}
+      <span class="lux-badge">{{ save_label | escape }} {{ saving }}٪</span>
+    {%- endif -%}
+  </span>
+  <span class="lux-card__body">
+    {%- if uc != blank -%}
+      <span class="lux-card__amount"><b dir="ltr">{{ uc }}</b><span>UC</span></span>
+    {%- endif -%}
+    <span class="lux-card__title" dir="auto">
+      {%- if product -%}{{ product.title | escape }}{%- else -%}PUBG Mobile {{ uc }} UC{%- endif -%}
+    </span>
+    {%- if product -%}
+      <span class="lux-card__price">
+        <span class="lux-price">{{ product.price | money }}</span>
+        {%- if on_sale -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+      </span>
+    {%- endif -%}
+    <span class="lux-btn lux-btn--line lux-btn--block">
+      {%- if product -%}{{ button_label | escape }}{%- else -%}{{ soon_label | escape }}{%- endif -%}
+    </span>
+  </span>
+{%- if product -%}</a>{%- else -%}</div>{%- endif -%}

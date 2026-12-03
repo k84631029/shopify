@@ -1,0 +1,21 @@
+{% doc %}
+  Prints the UC amount found in a package title: the first word that starts with
+  a number ("PUBG Mobile 660 UC" -> 660, "300+25 UC" -> 300+25). Prints nothing
+  when the title has no number.
+
+  @param {string} title - the product title
+{% enddoc %}
+{%- liquid
+  assign words = title | replace: '(', ' ' | replace: ')', ' ' | split: ' '
+  for word in words
+    assign number = word | remove: ',' | plus: 0
+    if number > 0
+      if word contains '+'
+        echo word
+      else
+        echo number
+      endif
+      break
+    endif
+  endfor
+-%}

@@ -1,0 +1,26 @@
+{% doc %}
+  Loads the TR Store luxury layer: the Arabic type pair (Alexandria for display,
+  IBM Plex Sans Arabic for text), palette-backed tokens and assets/lux-ui.css.
+  Render once in the layout <head>.
+
+  @example
+  {% render 'lux-ui' %}
+{% enddoc %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+{% style %}
+  html:root {
+    --lux-bg: {{ settings.color_palette.background | default: '#F7F5EF' }};
+    --lux-ink: {{ settings.color_palette.foreground | default: '#25231F' }};
+    --lux-gold: {{ settings.color_palette.color1 | default: '#B69A65' }};
+    --lux-sand: {{ settings.color_palette.color2 | default: '#EAE4D8' }};
+    --font-body--family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-subheading--family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-heading--family: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-accent--family: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-heading--weight: 600;
+    --font-subheading--weight: 500;
+  }
+{% endstyle %}
+{{ 'lux-ui.css' | asset_url | stylesheet_tag }}

@@ -128,11 +128,16 @@
             "padding-inline-end": 0
           },
           "blocks": {}
+        },
+        "payment_icons_lux": {
+          "type": "payment-icons",
+          "settings": {}
         }
       },
       "block_order": [
         "group_H6VpwJ",
-        "email_signup_crihX7"
+        "email_signup_crihX7",
+        "payment_icons_lux"
       ],
       "name": "t:names.footer",
       "settings": {
@@ -190,17 +195,10 @@
         "padding-block-start": 20,
         "padding-block-end": 48
       }
-    },
-    "app_tabbar": {
-      "type": "app-tabbar",
-      "settings": {
-        "games_link": "shopify://collections/all"
-      }
     }
   },
   "order": [
     "footer_m9NzUG",
-    "footer_utilities_jLGE8U",
-    "app_tabbar"
+    "footer_utilities_jLGE8U"
   ]
 }
