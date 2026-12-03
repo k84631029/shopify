@@ -28,7 +28,7 @@
       {{ image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 750px) 34vw, 100vw', loading: 'lazy', class: 'tr-panel__img', alt: '' }}
     {%- endif -%}
     {%- if block.settings.backdrop_word != blank -%}
-      <span class="tr-panel__word">{{ block.settings.backdrop_word | escape }}</span>
+      <span class="tr-panel__word" style="--len: {{ block.settings.backdrop_word.size }};">{{ block.settings.backdrop_word | escape }}</span>
     {%- endif -%}
   </span>
   {%- if block.settings.object != 'none' -%}

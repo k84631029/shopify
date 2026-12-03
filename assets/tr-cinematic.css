@@ -421,15 +421,15 @@
 }
 
 .tr-hero__obj--coin {
-  --s: clamp(70px, 9vw, 150px);
-  inset-block-start: 19%;
-  inset-inline-start: 7%;
+  --s: clamp(70px, 8vw, 140px);
+  inset-block-start: 30%;
+  inset-inline-start: 4%;
 }
 
 .tr-hero__obj--token {
-  --s: clamp(64px, 8.5vw, 140px);
-  inset-block-start: 24%;
-  inset-inline-end: 8%;
+  --s: clamp(64px, 7.5vw, 130px);
+  inset-block-start: 36%;
+  inset-inline-end: 4%;
 }
 
 .tr-hero__obj--card {
@@ -870,7 +870,7 @@
   direction: ltr;
   font-family: var(--font-heading--family);
   font-weight: 800;
-  font-size: min(30cqi, 12rem);
+  font-size: min(calc(150cqi / var(--len, 3)), 12rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
   white-space: nowrap;
