@@ -1,0 +1,23 @@
+{% doc %}
+  One numbered step inside the "Animated steps" section. The number comes from a CSS
+  counter, so steps renumber themselves when the merchant reorders them.
+{% enddoc %}
+<div class="tr-step" {{ block.shopify_attributes }}>
+  {%- if block.settings.title != blank -%}
+    <h3 class="tr-step__title">{{ block.settings.title | escape }}</h3>
+  {%- endif -%}
+  {%- if block.settings.text != blank -%}
+    <p class="tr-step__text">{{ block.settings.text | escape }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:tr.names.step",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:tr.settings.title", "default": "اختر الباقة" },
+    { "type": "textarea", "id": "text", "label": "t:tr.settings.text" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,91 @@
+{% comment %}
+  Section contract.
+  A 3D ring of game cards that turns as the visitor scrolls past (no autoplay). Each
+  "game" block is a link with a name and its currency label. Without scroll-driven
+  animation support, or with reduced motion, the cards show as a plain wrapped list.
+  @example
+  <!-- Add "3D games ring" and add one block per game -->
+{% endcomment %}
+{%- liquid
+  assign n = section.blocks.size
+  if n < 1
+    assign n = 1
+  endif
+  assign step = 360.0 | divided_by: n
+  assign radius = n | times: 236 | divided_by: 6.2832 | round
+  if radius < 160
+    assign radius = 160
+  endif
+-%}
+<div class="tr-ring" style="--n: {{ n }}; --step: {{ step }}deg; --r: {{ radius }}px;">
+  {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+    <div class="tr-ring__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="tr-title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="tr-sub">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="tr-ring__stage">
+    <ul class="tr-ring__track" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign url = routes.all_products_collection_url
+          if block.settings.collection != blank
+            assign url = block.settings.collection.url
+          elsif block.settings.link != blank
+            assign url = block.settings.link
+          endif
+        -%}
+        <li class="tr-ring__item" style="--i: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
+          <a class="tr-ring__card" href="{{ url }}">
+            <span class="tr-ring__name">{{ block.settings.name | escape }}</span>
+            {%- if block.settings.tag != blank -%}
+              <span class="tr-ring__tag">{{ block.settings.tag | escape }}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:tr.names.game_ring",
+  "tag": "section",
+  "class": "section-tr-ring",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:tr.settings.heading", "default": "كل ألعابك في مكان واحد" },
+    { "type": "text", "id": "subheading", "label": "t:tr.settings.subheading" }
+  ],
+  "blocks": [
+    {
+      "type": "game",
+      "name": "t:tr.names.game",
+      "settings": [
+        { "type": "text", "id": "name", "label": "t:tr.settings.name", "default": "PUBG Mobile" },
+        { "type": "text", "id": "tag", "label": "t:tr.settings.tag", "default": "UC" },
+        { "type": "collection", "id": "collection", "label": "t:tr.settings.collection" },
+        { "type": "url", "id": "link", "label": "t:tr.settings.link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tr.names.game_ring",
+      "blocks": [
+        { "type": "game", "settings": { "name": "PUBG Mobile", "tag": "شدات UC" } },
+        { "type": "game", "settings": { "name": "Fortnite", "tag": "V-Bucks" } },
+        { "type": "game", "settings": { "name": "Free Fire", "tag": "جواهر" } },
+        { "type": "game", "settings": { "name": "Call of Duty", "tag": "نقاط CP" } },
+        { "type": "game", "settings": { "name": "Roblox", "tag": "Robux" } },
+        { "type": "game", "settings": { "name": "EA FC", "tag": "FC Points" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

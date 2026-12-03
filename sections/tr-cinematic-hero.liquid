@@ -1,0 +1,178 @@
+{% comment %}
+  Section contract.
+  Full-bleed cinematic hero: opening shutter, moving light, film grain, floating 3D
+  coins/token/card that drift with the pointer, a word-by-word headline reveal and a
+  scroll-linked parallax exit. Buttons are merchant blocks.
+  @example
+  <!-- Add "Cinematic hero" from the theme editor; pick an image or keep the lit stage -->
+{% endcomment %}
+{%- liquid
+  assign tag = section.settings.heading_level | default: 'h2'
+  assign overlay = section.settings.overlay_opacity | divided_by: 100.0
+  if section.index == 1
+    assign img_loading = 'eager'
+    assign img_priority = 'high'
+  else
+    assign img_loading = 'lazy'
+    assign img_priority = 'auto'
+  endif
+-%}
+
+<section
+  class="tr-hero tr-hero--{{ section.settings.height }} tr-hero--{{ section.settings.content_position }}{% if section.settings.show_bars %} tr-hero--bars{% endif %}{% if section.settings.image != blank %} tr-hero--has-image{% endif %}"
+  style="--tr-overlay: {{ overlay }}; --tr-light-1: {{ section.settings.light_color_1 }}; --tr-light-2: {{ section.settings.light_color_2 }};"
+  data-tr-tilt
+>
+  <div class="tr-hero__stage" aria-hidden="true">
+    <div class="tr-hero__parallax">
+      {%- if section.settings.image != blank -%}
+        <div class="tr-hero__media">
+          {%- capture hero_img -%}
+            {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '900, 1400, 1900, 2400', sizes: '100vw', loading: img_loading, fetchpriority: img_priority, class: 'tr-hero__img', alt: '' }}
+          {%- endcapture -%}
+          {%- if section.settings.image_mobile != blank -%}
+            <picture>
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ section.settings.image_mobile | image_url: width: 750 }} 750w, {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w"
+                sizes="100vw"
+              >
+              {{ hero_img }}
+            </picture>
+          {%- else -%}
+            {{ hero_img }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_light -%}
+        <div class="tr-hero__light"></div>
+      {%- endif -%}
+    </div>
+    <div class="tr-hero__shade"></div>
+    {%- if section.settings.show_grain -%}
+      <div class="tr-hero__grain"></div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_objects -%}
+    <div class="tr-hero__objects" aria-hidden="true">
+      {%- render 'tr-3d-object', kind: 'coin', label: section.settings.coin_label, extra_class: 'tr-hero__obj tr-hero__obj--coin', depth: 28, order: 0 -%}
+      {%- render 'tr-3d-object', kind: 'token', label: section.settings.token_label, extra_class: 'tr-hero__obj tr-hero__obj--token', depth: 36, order: 1 -%}
+      {%- render 'tr-3d-object', kind: 'card', label: section.settings.card_label, extra_class: 'tr-hero__obj tr-hero__obj--card', depth: 20, order: 2 -%}
+      {%- render 'tr-3d-object', kind: 'coin', label: section.settings.coin_label, extra_class: 'tr-hero__obj tr-hero__obj--coin2', depth: 44, order: 3 -%}
+    </div>
+  {%- endif -%}
+
+  <div class="tr-hero__inner">
+    <div class="tr-hero__content">
+      {%- if section.settings.headline != blank -%}
+        {%- assign words = section.settings.headline | escape | split: ' ' -%}
+        <{{ tag }} class="tr-hero__headline" dir="auto">
+          {%- for word in words -%}
+            <span class="tr-word"><span style="--i: {{ forloop.index0 }};">{{ word }}</span></span>
+          {%- endfor -%}
+        </{{ tag }}>
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="tr-hero__tagline">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="tr-hero__body">{{ section.settings.body | escape }}</p>
+      {%- endif -%}
+      <div class="tr-hero__actions">
+        {%- content_for 'blocks' -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_scroll_cue -%}
+    <div class="tr-hero__cue" aria-hidden="true"><span></span></div>
+  {%- endif -%}
+
+  {%- if section.settings.show_bars -%}
+    <div class="tr-hero__bars" aria-hidden="true"><span></span><span></span></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:tr.names.cinematic_hero",
+  "tag": "div",
+  "class": "section-tr-hero",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": [
+    { "type": "header", "content": "t:tr.content.content" },
+    { "type": "text", "id": "headline", "label": "t:tr.settings.headline", "default": "TR STORE" },
+    {
+      "type": "select",
+      "id": "heading_level",
+      "label": "t:tr.settings.heading_level",
+      "options": [
+        { "value": "h1", "label": "t:tr.options.h1" },
+        { "value": "h2", "label": "t:tr.options.h2" }
+      ],
+      "default": "h2"
+    },
+    { "type": "text", "id": "tagline", "label": "t:tr.settings.tagline" },
+    { "type": "textarea", "id": "body", "label": "t:tr.settings.body" },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "t:tr.settings.content_position",
+      "options": [
+        { "value": "center", "label": "t:tr.options.center" },
+        { "value": "bottom", "label": "t:tr.options.bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:tr.settings.height",
+      "options": [
+        { "value": "full", "label": "t:tr.options.full" },
+        { "value": "large", "label": "t:tr.options.large" }
+      ],
+      "default": "full"
+    },
+    { "type": "header", "content": "t:tr.content.media" },
+    { "type": "image_picker", "id": "image", "label": "t:tr.settings.image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "t:tr.settings.image_mobile" },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:tr.settings.overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    { "type": "header", "content": "t:tr.content.motion", "info": "t:tr.info.motion" },
+    { "type": "checkbox", "id": "show_objects", "label": "t:tr.settings.show_objects", "default": true },
+    { "type": "text", "id": "coin_label", "label": "t:tr.settings.coin_label", "default": "UC", "visible_if": "{{ section.settings.show_objects }}" },
+    { "type": "text", "id": "token_label", "label": "t:tr.settings.token_label", "default": "V-BUCKS", "visible_if": "{{ section.settings.show_objects }}" },
+    { "type": "text", "id": "card_label", "label": "t:tr.settings.card_label", "default": "GAME CARD", "visible_if": "{{ section.settings.show_objects }}" },
+    { "type": "checkbox", "id": "show_bars", "label": "t:tr.settings.show_bars", "default": true },
+    { "type": "checkbox", "id": "show_light", "label": "t:tr.settings.show_light", "default": true },
+    { "type": "color", "id": "light_color_1", "label": "t:tr.settings.light_color_1", "default": "#F2A900", "visible_if": "{{ section.settings.show_light }}" },
+    { "type": "color", "id": "light_color_2", "label": "t:tr.settings.light_color_2", "default": "#1C6E8C", "visible_if": "{{ section.settings.show_light }}" },
+    { "type": "checkbox", "id": "show_grain", "label": "t:tr.settings.show_grain", "default": true },
+    { "type": "checkbox", "id": "show_scroll_cue", "label": "t:tr.settings.show_scroll_cue", "default": true }
+  ],
+  "presets": [
+    {
+      "name": "t:tr.names.cinematic_hero",
+      "settings": {
+        "headline": "TR STORE",
+        "tagline": "شدات ببجي وعملات فورت نايت وشحن الألعاب"
+      },
+      "blocks": {
+        "primary": { "type": "button", "settings": { "label": "اشحن الآن", "link": "shopify://collections/all", "style_class": "button" } },
+        "secondary": { "type": "button", "settings": { "label": "تصفح الألعاب", "link": "shopify://collections/all", "style_class": "button-secondary" } }
+      },
+      "block_order": ["primary", "secondary"]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+{% doc %}
+  Renders a pure-CSS 3D object: a gold coin, a hexagon token, a card or a fanned card
+  stack. It floats and spins only when the visitor allows motion, and drifts with the
+  pointer through the --tr-px / --tr-py variables that assets/tr-3d.js sets on a
+  [data-tr-tilt] ancestor. Decorative: hidden from assistive technology.
+
+  @param {string} kind - 'coin', 'token', 'card' or 'stack'
+  @param {string} [label] - Short text printed on the object
+  @param {string} [extra_class] - Extra classes, used for positioning
+  @param {number} [depth] - How far it drifts with the pointer, in px
+  @param {number} [order] - Entrance and animation offset
+
+  @example
+  {% render 'tr-3d-object', kind: 'coin', label: 'UC', extra_class: 'tr-hero__obj tr-hero__obj--coin', depth: 28, order: 0 %}
+{% enddoc %}
+{%- liquid
+  assign k = kind | default: 'coin'
+  assign d = depth | default: 16
+  assign o = order | default: 0
+-%}
+<span class="tr3d tr3d--{{ k }} {{ extra_class }}" style="--depth: {{ d }}; --o: {{ o }};" aria-hidden="true">
+  <span class="tr3d__float">
+    <span class="tr3d__spin">
+      {%- if k == 'stack' -%}
+        {%- for n in (1..3) -%}
+          <span class="tr3d__card" style="--n: {{ forloop.index0 }};">
+            <span class="tr3d__face tr3d__face--back"></span>
+            <span class="tr3d__face tr3d__face--front"><span class="tr3d__label">{{ label | escape }}</span></span>
+          </span>
+        {%- endfor -%}
+      {%- else -%}
+        <span class="tr3d__face tr3d__face--back"><span class="tr3d__label">{{ label | escape }}</span></span>
+        {%- for n in (1..6) -%}
+          <span class="tr3d__edge" style="--e: {{ forloop.index0 }};"></span>
+        {%- endfor -%}
+        <span class="tr3d__face tr3d__face--front"><span class="tr3d__label">{{ label | escape }}</span></span>
+      {%- endif -%}
+    </span>
+  </span>
+</span>

@@ -1,0 +1,86 @@
+{% doc %}
+  One full-height category panel inside the "Category split" section. The whole panel
+  links to the picked collection (or the fallback link). It tilts in 3D with the
+  pointer, widens on hover/focus, can hold a floating 3D object, and slides in from its
+  own side as it scrolls into view.
+{% enddoc %}
+{%- liquid
+  assign url = routes.all_products_collection_url
+  if block.settings.collection != blank
+    assign url = block.settings.collection.url
+  elsif block.settings.link != blank
+    assign url = block.settings.link
+  endif
+  assign image = block.settings.image
+  if image == blank and block.settings.collection != blank
+    assign image = block.settings.collection.featured_image
+  endif
+-%}
+<a
+  href="{{ url }}"
+  class="tr-panel{% if image != blank %} tr-panel--has-image{% endif %}"
+  style="--tr-glow: {{ block.settings.glow_color }};"
+  data-tr-tilt
+  {{ block.shopify_attributes }}
+>
+  <span class="tr-panel__media" aria-hidden="true">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 750px) 34vw, 100vw', loading: 'lazy', class: 'tr-panel__img', alt: '' }}
+    {%- endif -%}
+    {%- if block.settings.backdrop_word != blank -%}
+      <span class="tr-panel__word">{{ block.settings.backdrop_word | escape }}</span>
+    {%- endif -%}
+  </span>
+  {%- if block.settings.object != 'none' -%}
+    <span class="tr-panel__object">
+      {%- render 'tr-3d-object', kind: block.settings.object, label: block.settings.object_label, depth: 18, order: 1 -%}
+    </span>
+  {%- endif -%}
+  <span class="tr-panel__body">
+    {%- if block.settings.title != blank -%}
+      <span class="tr-panel__title">{{ block.settings.title | escape }}</span>
+    {%- endif -%}
+    {%- if block.settings.caption != blank -%}
+      <span class="tr-panel__caption">{{ block.settings.caption | escape }}</span>
+    {%- endif -%}
+    {%- if block.settings.cta_label != blank -%}
+      <span class="tr-panel__cta">
+        {{ block.settings.cta_label | escape }}
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    {%- endif -%}
+  </span>
+</a>
+
+{% schema %}
+{
+  "name": "t:tr.names.category_panel",
+  "tag": null,
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "t:tr.settings.collection" },
+    { "type": "url", "id": "link", "label": "t:tr.settings.link" },
+    { "type": "image_picker", "id": "image", "label": "t:tr.settings.image" },
+    { "type": "text", "id": "title", "label": "t:tr.settings.title", "default": "شدات ببجي" },
+    { "type": "text", "id": "caption", "label": "t:tr.settings.caption" },
+    { "type": "text", "id": "cta_label", "label": "t:tr.settings.cta_label", "default": "تسوق الآن" },
+    { "type": "text", "id": "backdrop_word", "label": "t:tr.settings.backdrop_word", "default": "UC" },
+    {
+      "type": "select",
+      "id": "object",
+      "label": "t:tr.settings.object",
+      "options": [
+        { "value": "none", "label": "t:tr.options.none" },
+        { "value": "coin", "label": "t:tr.options.coin" },
+        { "value": "token", "label": "t:tr.options.token" },
+        { "value": "card", "label": "t:tr.options.card" },
+        { "value": "stack", "label": "t:tr.options.stack" }
+      ],
+      "default": "coin"
+    },
+    { "type": "text", "id": "object_label", "label": "t:tr.settings.object_label", "default": "UC", "visible_if": "{{ block.settings.object != 'none' }}" },
+    { "type": "color", "id": "glow_color", "label": "t:tr.settings.glow_color", "default": "#F2A900" }
+  ]
+}
+{% endschema %}
